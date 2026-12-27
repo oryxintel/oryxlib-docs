@@ -1,10 +1,10 @@
 # CLAUDE.md — working on the oryxlib-docs repo
 
-This repo is the docs.oryxflow.dev site (oryxflow and oryxeval docs, plus the blog), built with
+This repo is the docs.oryxflow.dev site (oryxflow and oryxllmeval docs, plus the blog), built with
 Zensical. Guidance for editing, testing, building, and publishing it. Library internals live in
-the sibling repos (`../oryxflow`, `../oryxeval`), which are read-only from here.
+the sibling repos (`../oryxflow`, `../oryxllmeval`), which are read-only from here.
 
-**A user-facing change in oryxflow or oryxeval needs a docs update here.**
+**A user-facing change in oryxflow or oryxllmeval needs a docs update here.**
 
 ## What this is
 
@@ -18,7 +18,7 @@ single source of truth for theme, nav, plugins, and what is published. Edit the 
 The default build reads the changelogs of the sibling repos, so clone them next to this repo:
 
 ```
-<workspace>/oryxlib-docs   <workspace>/oryxflow   <workspace>/oryxeval
+<workspace>/oryxlib-docs   <workspace>/oryxflow   <workspace>/oryxllmeval
 ```
 
 `--src-root DIR` (or env `ORYX_SRC_ROOT`) points at another location; default is `..`. The build
@@ -52,7 +52,7 @@ trustworthy, accurate AI data analysis"; a page about one library speaks about t
 | Tab | Pages |
 | --- | --- |
 | oryxflow | `index.md` (the home page, `/`, labelled "oryxflow"), `docs/index.md` (Overview), why, installation, quickstart, Guide (incl. `docs/collaborate.md`, the export/import page), Advanced, Example (ML), a "Claude Code plugin" section (the plugin pages under `docs/claude-plugin/` minus `evals.md`, `claude-code-for-data-science.md`, `ai-ready.md`), glossary, supply chain, API reference, changelog |
-| oryxeval | the landing `docs/docs/oryxeval.md` (`/docs/oryxeval/`), the five `docs/llm-evals*.md` pages, `docs/claude-plugin/evals.md` ("Claude Code plugin"), `docs/llm-evals-changelog.md` |
+| oryxllmeval | the landing `docs/docs/oryxllmeval.md` (`/docs/oryxllmeval/`), the five `docs/llm-evals*.md` pages, `docs/claude-plugin/evals.md` ("Claude Code plugin"), `docs/llm-evals-changelog.md` |
 | Blog | `blog/index.md` |
 
 There is no Home, Knowledge or Claude Code tab. `/docs/oryxflow/` is an alias of `/`: a 301 in
@@ -72,7 +72,7 @@ live in the `docs/docs/` subfolder to get the `/docs/` prefix.
 ```
 zensical.toml                 # site config: theme (black header, blue links, logo), nav, plugins
 overrides/                     # theme overrides (main.html: titles, descriptions, Open Graph, JSON-LD, FAQ)
-_external/                     # COMMITTED changelog snapshots of oryxflow/oryxeval (see Releasing)
+_external/                     # COMMITTED changelog snapshots of oryxflow/oryxllmeval (see Releasing)
 devops/sync-release.sh / .ps1  # sync + build + commit after a library release
 docs/                          # docs_dir
   index.md                     # ROOT landing page  ->  /
@@ -82,7 +82,7 @@ docs/                          # docs_dir
     why-oryxflow.md            #   positioning / overview page (trust-led, GEO-shaped)
     installation.md quickstart.md tasks.md workflow.md run.md targets.md logging.md
     collaborate.md managing-workflows.md advtasksdyn.md advparam.md functional_tasks.md
-    example-ml.md llm-evals*.md   #   llm-evals-changelog.md includes _external/oryxeval/CHANGELOG.md
+    example-ml.md llm-evals*.md   #   llm-evals-changelog.md includes _external/oryxllmeval/CHANGELOG.md
     claude-plugin/             #   "Claude Code" tab
       index.md commands.md why.md   #   plugin section landing + commands + matched-pair rationale
     reference.md               #   API reference, generated from docstrings via mkdocstrings
@@ -228,16 +228,16 @@ offline from committed inputs:
 
 ## Releasing / keeping the docs current
 
-After an oryxflow or oryxeval release lands on PyPI: `devops/sync-release.sh --push` (or
+After an oryxflow or oryxllmeval release lands on PyPI: `devops/sync-release.sh --push` (or
 `devops\sync-release.ps1 -Push`). It refuses a dirty tree or a non-`main` branch, then runs
 `python scripts/sync_release.py` (copies both changelogs into `_external/`, rewrites the oryxflow
 pin), `python scripts/build_docs.py` (full build with doc tests), commits
-`Sync docs with oryxflow X / oryxeval Y`, and pushes only with `--push`. Done by hand: the same
+`Sync docs with oryxflow X / oryxllmeval Y`, and pushes only with `--push`. Done by hand: the same
 three scripts, run the parity check, commit, push `main`. The push is what redeploys the site via
 Cloudflare. Pushing is the human's step; agents ask first.
 
-CI (`.github/workflows/docs.yml`) builds against oryxflow main with `--use-snapshot oryxeval`
-(oryxeval has no GitHub remote yet; once it does, check it out as a sibling and drop the flag).
+CI (`.github/workflows/docs.yml`) builds against oryxflow main with `--use-snapshot oryxllmeval`
+(oryxllmeval has no GitHub remote yet; once it does, check it out as a sibling and drop the flag).
 
 ## Writing a blog post
 

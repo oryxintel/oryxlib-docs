@@ -1,14 +1,14 @@
 ---
-title: oryxeval, LLM evals
-description: "oryxeval is a Python LLM-eval harness for trustworthy AI data analysis: test if a prompt, schema or model change is better, with cached arms and intervals."
+title: oryxllmeval, LLM evals
+description: "oryxllmeval is a Python LLM-eval harness for trustworthy AI data analysis: test if a prompt, schema or model change is better, with cached arms and intervals."
 ---
 
-# oryxeval
+# oryxllmeval
 
 **Cheap, durable LLM evals. Free, local, and you never pay twice for the same answer.**
 
 You changed a prompt, a response schema, a model or what a router reads. Is it better?
-`oryxeval` (`import oryxeval as ev`) is a Python harness that answers that with a number you
+`oryxllmeval` (`import oryxllmeval as ev`) is a Python harness that answers that with a number you
 can trust, not a hunch.
 
 - **Cached arms.** Every arm of an eval matrix (prompt x model x ...) is a cached cell, so a
@@ -25,7 +25,7 @@ can trust, not a hunch.
 It is built on [oryxflow](../index.md) and uses pydantic-evals for scoring. Python 3.10+.
 
 ```bash
-pip install oryxeval
+pip install oryxllmeval
 ```
 
 ## Where to go next

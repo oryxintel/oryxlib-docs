@@ -1,4 +1,4 @@
-# zensical.toml - oryxflow / oryxeval documentation site (built with Zensical)
+# zensical.toml - oryxflow / oryxllmeval documentation site (built with Zensical)
 #
 # Build:   python scripts/build_docs.py   # fetch sources, doc tests, zensical build into ./site
 #          zensical serve                 # live preview at http://127.0.0.1:8000
@@ -16,7 +16,7 @@
 site_name = "oryxflow"
 site_url = "https://docs.oryxflow.dev/"
 site_description = """Python libraries and Claude Code plugins for trustworthy, accurate AI data analysis: \
-oryxflow for cached, lineage-tracked pipelines and oryxeval for LLM evals. Local-first, open source."""
+oryxflow for cached, lineage-tracked pipelines and oryxllmeval for LLM evals. Local-first, open source."""
 site_author = "Oryx Intelligence LLC"
 copyright = "Copyright &copy; 2026 Oryx Intelligence LLC"
 
@@ -88,8 +88,8 @@ nav = [
         { "API Reference" = "docs/reference.md" },
         { "Changelog" = "docs/changelog.md" },
     ] },
-    { "oryxeval" = [
-        { "oryxeval" = "docs/oryxeval.md" },
+    { "oryxllmeval" = [
+        { "oryxllmeval" = "docs/oryxllmeval.md" },
         { "Quickstart" = "docs/llm-evals-quickstart.md" },
         { "Guide" = "docs/llm-evals.md" },
         { "Prompt files" = "docs/llm-evals-prompts.md" },
@@ -261,8 +261,8 @@ exists, and reruns exactly what a parameter, data, or code change affects."""
     "docs/claude-plugin/coding-standards.md",
     "docs/claude-plugin/why.md",
 ]
-"oryxeval" = [
-    "docs/oryxeval.md",
+"oryxllmeval" = [
+    "docs/oryxllmeval.md",
     "docs/llm-evals-quickstart.md",
     "docs/llm-evals.md",
     "docs/llm-evals-prompts.md",

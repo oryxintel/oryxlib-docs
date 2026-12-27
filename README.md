@@ -1,6 +1,6 @@
 # oryxlib-docs
 
-Source of [docs.oryxflow.dev](https://docs.oryxflow.dev): docs and blog for oryxflow and oryxeval
+Source of [docs.oryxflow.dev](https://docs.oryxflow.dev): docs and blog for oryxflow and oryxllmeval
 (Python libraries and Claude Code plugins for trustworthy, accurate AI data analysis), built with [Zensical](https://zensical.org) from `zensical.toml`. Contributor and agent
 rules are in `CLAUDE.md`.
 
@@ -9,7 +9,7 @@ rules are in `CLAUDE.md`.
 Clone this repo next to the libraries it documents (the build reads their changelogs):
 
 ```
-<workspace>/oryxlib-docs   <workspace>/oryxflow   <workspace>/oryxeval
+<workspace>/oryxlib-docs   <workspace>/oryxflow   <workspace>/oryxllmeval
 ```
 
 ```bash

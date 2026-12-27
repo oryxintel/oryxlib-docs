@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sync the docs with the latest oryxflow / oryxeval releases and commit the result.
+# Sync the docs with the latest oryxflow / oryxllmeval releases and commit the result.
 # Usage: devops/sync-release.sh [--push] [--src-root DIR]   (ORYX_SRC_ROOT also works)
 # Pushing main is what redeploys the site via Cloudflare, so it only happens with --push.
 set -euo pipefail
@@ -33,7 +33,7 @@ fi
 
 # 5. Commit with the newest released versions.
 ver() { sed -n 's/^## \[\([0-9][0-9.]*\)\].*/\1/p' "_external/$1/CHANGELOG.md" | sort -t. -k1,1n -k2,2n -k3,3n | tail -1; }
-MSG="Sync docs with oryxflow $(ver oryxflow) / oryxeval $(ver oryxeval)"
+MSG="Sync docs with oryxflow $(ver oryxflow) / oryxllmeval $(ver oryxllmeval)"
 git add _external docs/requirements-cloudflare.txt tests/test_docs_*.py
 git commit -m "$MSG"
 

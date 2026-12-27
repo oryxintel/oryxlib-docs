@@ -1,7 +1,7 @@
 # _external
 
 Committed snapshots of the `CHANGELOG.md` files of the sibling repos (`oryxflow/`,
-`oryxeval/`). The changelog pages include them by snippet, and the Cloudflare build
+`oryxllmeval/`). The changelog pages include them by snippet, and the Cloudflare build
 (`python scripts/build_docs.py --offline`) reads only these copies, because it checks out this
 repo alone. This folder is outside `docs/`, so it is never published.
 

@@ -19,3 +19,7 @@
 # `zensical serve` (meta refresh, noindex, canonical to /).
 /docs/oryxflow/ / 301
 /docs/oryxflow / 301
+
+# 2026-12-27: the oryxeval library and plugin were renamed oryxllmeval.
+/docs/oryxeval/ /docs/oryxllmeval/ 301
+/docs/oryxeval /docs/oryxllmeval/ 301

@@ -36,7 +36,7 @@ def test_uses_build_docs_parser():
 
 
 def _src(root: Path, text="# Changelog\n\n## [26.11.6] - x\n"):
-    for repo in ("oryxflow", "oryxeval"):
+    for repo in ("oryxflow", "oryxllmeval"):
         (root / repo).mkdir(parents=True)
         (root / repo / "CHANGELOG.md").write_text(text, encoding="utf-8")
 
@@ -48,9 +48,9 @@ def test_sync_copies_and_pins(tmp_path):
     req = repo / "docs" / "requirements-cloudflare.txt"
     req.write_text(REQ, encoding="utf-8")
     report = sr.sync(src, repo)
-    assert (repo / "_external" / "oryxeval" / "CHANGELOG.md").is_file()
+    assert (repo / "_external" / "oryxllmeval" / "CHANGELOG.md").is_file()
     assert "oryxflow==26.11.6" in req.read_text(encoding="utf-8")
-    assert report["oryxflow"] == "26.11.6" and report["oryxeval"] == "26.11.6"
+    assert report["oryxflow"] == "26.11.6" and report["oryxllmeval"] == "26.11.6"
     assert any("requirements-cloudflare" in c for c in report["changed"])
     # second run: nothing changed
     assert sr.sync(src, repo)["changed"] == []
@@ -67,7 +67,7 @@ def test_sync_names_missing_sibling(tmp_path):
 def test_sibling_warnings():
     assert sr.sibling_warnings("main", "", "oryxflow") == []
     assert sr.sibling_warnings(None, None, "oryxflow") == []
-    w = sr.sibling_warnings("feature", " M CHANGELOG.md", "oryxeval")
+    w = sr.sibling_warnings("feature", " M CHANGELOG.md", "oryxllmeval")
     assert len(w) == 2 and "feature" in w[0] and "uncommitted" in w[1]
 
 

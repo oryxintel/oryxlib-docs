@@ -1,18 +1,18 @@
 ---
 title: Classes and functions
-description: "oryxeval API reference: the six names you use every time, then arms and baselines, judge validation, statistics and errors, grouped by when you meet them."
+description: "oryxllmeval API reference: the six names you use every time, then arms and baselines, judge validation, statistics and errors, grouped by when you meet them."
 ---
 
 # Classes and functions
 
-Everything `oryxeval` exports, grouped by **when you meet it** rather than alphabetically.
+Everything `oryxllmeval` exports, grouped by **when you meet it** rather than alphabetically.
 Six names cover an ordinary eval; the rest are there when a specific question comes up.
 
 ```python
-import oryxeval as ev
+import oryxllmeval as ev
 ```
 
-`oryxeval` is its own package (Python 3.10+): `pip install oryxeval`.
+`oryxllmeval` is its own package (Python 3.10+): `pip install oryxllmeval`.
 
 ## The six you use every time
 

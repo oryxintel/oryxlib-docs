@@ -5,9 +5,9 @@ name: Docs
 # Pages builds this repo from Git on every push to main (see README.md).
 #
 # The default (fetching) build runs against oryxflow main, so a library change that breaks
-# the docs is caught, including by the nightly schedule. The oryxeval repo has no GitHub
+# the docs is caught, including by the nightly schedule. The oryxllmeval repo has no GitHub
 # remote yet, so its changelog comes from the committed _external/ snapshot
-# (--use-snapshot oryxeval). Once the repo exists: add a checkout step and drop the flag.
+# (--use-snapshot oryxllmeval). Once the repo exists: add a checkout step and drop the flag.
 
 on:
   push:
@@ -47,4 +47,4 @@ jobs:
 
       - name: Build docs + run doc-example tests
         working-directory: oryxlib-docs
-        run: python scripts/build_docs.py --src-root .. --use-snapshot oryxeval
+        run: python scripts/build_docs.py --src-root .. --use-snapshot oryxllmeval

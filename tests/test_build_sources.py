@@ -11,7 +11,7 @@ bd = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bd)
 
 
-def _make_src(root: Path, repos=("oryxflow", "oryxeval")):
+def _make_src(root: Path, repos=("oryxflow", "oryxllmeval")):
     for repo in repos:
         (root / repo).mkdir(parents=True)
         (root / repo / "CHANGELOG.md").write_text(f"# Changelog\n{repo} notes\n", encoding="utf-8")
@@ -21,7 +21,7 @@ def test_fetch_copies_both_changelogs(tmp_path):
     src, dest = tmp_path / "src", tmp_path / "_external"
     _make_src(src)
     bd.fetch_sources(src, dest)
-    for repo in ("oryxflow", "oryxeval"):
+    for repo in ("oryxflow", "oryxllmeval"):
         copied = dest / repo / "CHANGELOG.md"
         assert copied.read_text(encoding="utf-8") == f"# Changelog\n{repo} notes\n"
 
@@ -31,7 +31,7 @@ def test_fetch_names_missing_repo(tmp_path):
     _make_src(src, repos=("oryxflow",))
     with pytest.raises(SystemExit) as exc:
         bd.fetch_sources(src, dest)
-    assert "oryxeval" in str(exc.value)
+    assert "oryxllmeval" in str(exc.value)
 
 
 def test_blog_excerpt_marker_required(tmp_path):
@@ -85,7 +85,7 @@ def test_current_or_newer_install_ok(tmp_path):
 
 # --- snapshot / offline mode -------------------------------------------------------------
 
-def _make_snapshots(dest: Path, repos=("oryxflow", "oryxeval")):
+def _make_snapshots(dest: Path, repos=("oryxflow", "oryxllmeval")):
     for repo in repos:
         (dest / repo).mkdir(parents=True, exist_ok=True)
         (dest / repo / "CHANGELOG.md").write_text("snap\n", encoding="utf-8")
@@ -93,11 +93,11 @@ def _make_snapshots(dest: Path, repos=("oryxflow", "oryxeval")):
 
 def test_snapshot_repo_is_not_fetched_from_siblings(tmp_path):
     src, dest = tmp_path / "src", tmp_path / "_external"
-    _make_src(src, repos=("oryxflow",))  # oryxeval absent
+    _make_src(src, repos=("oryxflow",))  # oryxllmeval absent
     _make_snapshots(dest)
-    bd.fetch_sources(src, dest, snapshot=("oryxeval",))
+    bd.fetch_sources(src, dest, snapshot=("oryxllmeval",))
     assert (dest / "oryxflow" / "CHANGELOG.md").read_text(encoding="utf-8").startswith("# Changelog")
-    assert (dest / "oryxeval" / "CHANGELOG.md").read_text(encoding="utf-8") == "snap\n"
+    assert (dest / "oryxllmeval" / "CHANGELOG.md").read_text(encoding="utf-8") == "snap\n"
 
 
 def test_offline_never_reads_siblings(tmp_path):
@@ -112,7 +112,7 @@ def test_missing_snapshot_fails_clearly(tmp_path):
     _make_snapshots(dest, repos=("oryxflow",))
     with pytest.raises(SystemExit) as exc:
         bd.fetch_sources(tmp_path, dest, snapshot=bd.EXTERNAL_REPOS)
-    assert "oryxeval" in str(exc.value) and "snapshot" in str(exc.value)
+    assert "oryxllmeval" in str(exc.value) and "snapshot" in str(exc.value)
 
 
 def test_unknown_snapshot_repo_rejected(tmp_path):

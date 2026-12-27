@@ -95,11 +95,11 @@ than a data connector or a notebook runner, is the piece that carries this disci
 -   :material-console: **[Commands](commands.md)**
 
     The five slash commands — scaffold a project, migrate an existing analysis, check standards,
-    and put data under Git LFS. The LLM-eval commands live in the separate `oryxeval` plugin.
+    and put data under Git LFS. The LLM-eval commands live in the separate `oryxllmeval` plugin.
 
 -   :material-scale-balance: **[Scaffold an LLM eval](evals.md)**
 
-    Four commands in the `oryxeval` plugin (`/plugin install oryxeval@oryxintel`) that turn "is this prompt better?" into a number you can defend — a plan, a
+    Four commands in the `oryxllmeval` plugin (`/plugin install oryxllmeval@oryxintel`) that turn "is this prompt better?" into a number you can defend — a plan, a
     scaffold wired to it, a real case set, and a run that prints its bill before it spends.
 
 -   :material-file-tree: **[Data-science project structure](project-structure.md)**

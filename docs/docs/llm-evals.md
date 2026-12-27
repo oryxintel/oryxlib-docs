@@ -1,15 +1,15 @@
 ---
 title: LLM evals
-description: "Run an LLM eval with oryxeval as a cached parameter sweep: reruns cost nothing, edits rerun only what they touch, and no winner is named inside the noise."
+description: "Run an LLM eval with oryxllmeval as a cached parameter sweep: reruns cost nothing, edits rerun only what they touch, and no winner is named inside the noise."
 ---
 
 # LLM evals
 
-!!! note "The harness is the `oryxeval` package"
+!!! note "The harness is the `oryxllmeval` package"
 
-    The harness is the `oryxeval` package (it shipped as `oryxflow.evals` until oryxflow 26.11).
+    The harness is the `oryxllmeval` package (it shipped as `oryxflow.evals` until oryxflow 26.11).
     **Migrating an existing eval:** change only the import lines (`import oryxflow.evals as ev` ->
-    `import oryxeval as ev`, `from oryxflow.evals.X import Y` -> `from oryxeval.X import Y`). Keep
+    `import oryxllmeval as ev`, `from oryxflow.evals.X import Y` -> `from oryxllmeval.X import Y`). Keep
     `import oryxflow` and leave every function body as it is: `code_version()`, `case()` and their
     helpers are hashed into the cache key, so any edit there (even `oryxflow.hash_files` ->
     `ev.hash_files`) re-runs every arm. The next run reuses the cache but prints StalenessWarnings;
@@ -19,7 +19,7 @@ description: "Run an LLM eval with oryxeval as a cached parameter sweep: reruns 
 
 You changed a prompt. Is it better?
 
-`oryxeval` answers that in six lines and one command. It runs your cases across every arm
+`oryxllmeval` answers that in six lines and one command. It runs your cases across every arm
 you want to compare, keeps one cached result per arm, and prints a verdict that will not name a
 winner when the gap is inside the run-to-run noise, and will not call one a *clean* win when it
 broke a guardrail.
@@ -32,18 +32,18 @@ cached separately, so rewriting a scorer or a judge rubric re-scores what you al
 without calling the model again.
 
 ```
-pip install oryxeval
+pip install oryxllmeval
 ```
 
 Read [What pydantic-evals already gives you](#what-pydantic-evals-already-gives-you) before writing
 a scorer of your own: judges, tool-call checks, confusion matrices and per-case setup all ship
 there.
 
-`oryxeval` is its own package (Python 3.10+), so if you never run evals it costs you nothing.
+`oryxllmeval` is its own package (Python 3.10+), so if you never run evals it costs you nothing.
 Import it on purpose:
 
 ```python
-import oryxeval as ev
+import oryxllmeval as ev
 ```
 
 !!! tip "In a hurry?"
@@ -57,7 +57,7 @@ No class, no scaffold, no output directory to configure. Write the async functio
 compare — it takes one case's inputs plus whatever you are varying — and hand it to `ev.sweep`:
 
 ```python
-import oryxeval as ev
+import oryxllmeval as ev
 from pydantic import BaseModel
 
 
@@ -892,7 +892,7 @@ outputs, or a cache that covers the files your function reads:
 
 ```python
 import oryxflow
-import oryxeval as ev
+import oryxllmeval as ev
 from pydantic_evals import Dataset
 
 
@@ -1046,7 +1046,7 @@ yourself and get the full verdict out of it.
 ## Read next
 
 - **[LLM eval quickstart](llm-evals-quickstart.md)** — a complete eval in one file, line by line.
-- **[Classes and functions](llm-evals-api.md)** — everything `oryxeval` exports, grouped by
+- **[Classes and functions](llm-evals-api.md)** — everything `oryxllmeval` exports, grouped by
   when you meet it.
 - **[Prompts as files](llm-evals-prompts.md)** — one file per prompt, git as the version
   store, and how to get a prompt out of a Python string constant.

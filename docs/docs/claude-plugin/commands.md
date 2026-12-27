@@ -27,25 +27,25 @@ setup and maintenance jobs.
 
 ## Measure a prompt change
 
-Four more commands, in the separate `oryxeval` plugin, turn "is this prompt better?" into a number you can defend. They are **one
+Four more commands, in the separate `oryxllmeval` plugin, turn "is this prompt better?" into a number you can defend. They are **one
 pipeline, in this order** — each reads what the one before it wrote, and you can stop after any
 of them and pick up later:
 
-- **`/oryxeval:eval-plan`** — *step 1 of 4.* Decide what the eval measures before any code
+- **`/oryxllmeval:eval-plan`** — *step 1 of 4.* Decide what the eval measures before any code
   exists: what counts as better, what must not get worse, what you're comparing against, and
   which cases. Writes the plan, spends nothing.
-- **`/oryxeval:eval-init`** — *step 2 of 4.* Scaffold the eval from that plan into
+- **`/oryxllmeval:eval-init`** — *step 2 of 4.* Scaffold the eval from that plan into
   `evals/<name>/`, so you fill in judgement calls instead of boilerplate. Ends in a three-call
   smoke run that proves the wiring without a bill.
-- **`/oryxeval:eval-cases`** — *step 3 of 4.* Grow the three placeholder cases into a real 15-25,
+- **`/oryxllmeval:eval-cases`** — *step 3 of 4.* Grow the three placeholder cases into a real 15-25,
   harvested from your own material and worked across the axes that matter — so the case set is
   evidence rather than whatever came to mind first.
-- **`/oryxeval:eval-run`** — *step 4 of 4.* Run it and read the verdict: which arm won, whether
+- **`/oryxllmeval:eval-run`** — *step 4 of 4.* Run it and read the verdict: which arm won, whether
   the gap beats the run-to-run noise, and whether the winner broke the guardrail. The projected
   bill prints before anything is spent.
 
-These four ship in the separate `oryxeval` plugin (`/plugin install oryxeval@oryxintel`), and need
-the library (`pip install oryxeval`). Every cell is cached, so a re-run of an
+These four ship in the separate `oryxllmeval` plugin (`/plugin install oryxllmeval@oryxintel`), and need
+the library (`pip install oryxllmeval`). Every cell is cached, so a re-run of an
 unchanged arm costs nothing and editing a prompt re-runs only the arms that read it.
 
 [Scaffold an LLM eval](evals.md) walks through all four, and documents the files they write.

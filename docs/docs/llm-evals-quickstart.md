@@ -1,6 +1,6 @@
 ---
 title: LLM eval quickstart
-description: "oryxeval quickstart: a complete LLM eval in one file with cases, two arms, an LLM judge, confidence intervals and a cached verdict, line by line."
+description: "oryxllmeval quickstart: a complete LLM eval in one file with cases, two arms, an LLM judge, confidence intervals and a cached verdict, line by line."
 ---
 
 # LLM eval quickstart
@@ -13,16 +13,16 @@ looking at is real. Nothing is hidden in a base class you have to go read — ev
 decides the number is on this page.
 
 ```text
-pip install oryxeval
+pip install oryxllmeval
 ```
 
 That pulls pydantic-evals 2.x, the case runner and scorers this is built on.
 
-`oryxeval` is its own package (Python 3.10+), so if you never run evals it costs you nothing.
+`oryxllmeval` is its own package (Python 3.10+), so if you never run evals it costs you nothing.
 Import it on purpose (migrating an existing eval? See [the note](llm-evals.md)):
 
 ```python
-import oryxeval as ev
+import oryxllmeval as ev
 ```
 
 ## The whole thing
@@ -42,7 +42,7 @@ Then the eval:
 
 ```python title="eval.py"
 import oryxflow
-import oryxeval as ev
+import oryxllmeval as ev
 from pydantic import BaseModel
 from pydantic_ai import Agent
 from pydantic_evals.evaluators import LLMJudge
@@ -214,7 +214,7 @@ the plugin writes one. Nothing you learn here stops applying at the next level u
 
 - **[LLM evals](llm-evals.md)** — the full guide: case files, arms and baselines, what caching is
   keyed on, reading the verdict, and the rules about your own code that matter most.
-- **[Classes and functions](llm-evals-api.md)** — everything `oryxeval` exports, in the
+- **[Classes and functions](llm-evals-api.md)** — everything `oryxllmeval` exports, in the
   order you'll meet it.
 - **[What an eval plan must contain](llm-evals-checklist.md)** — the six sections a plan needs
   before anyone can run it, for when you are building an eval from someone else's.

@@ -1,5 +1,5 @@
 ---
-description: "Python libraries and Claude Code plugins for trustworthy, accurate AI data analysis: oryxflow caches and tracks lineage, oryxeval tests LLM prompts."
+description: "Python libraries and Claude Code plugins for trustworthy, accurate AI data analysis: oryxflow caches and tracks lineage, oryxllmeval tests LLM prompts."
 faq:
   - q: "How do I stop rerunning my whole pipeline every time I change one step?"
     a: "oryxflow caches each step's output and reruns only what a code, data, or parameter change affects, plus everything downstream of it. Change one feature and the untouched upstream steps load instantly from cache instead of recomputing. It's a local-first Python library: pip install oryxflow, declare each step as a task, and re-running only pays for what actually changed."

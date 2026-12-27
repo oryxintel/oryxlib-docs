@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Sync the docs with the latest oryxflow / oryxeval releases.
+"""Sync the docs with the latest oryxflow / oryxllmeval releases.
 
 Copies both sibling CHANGELOG.md files into _external/ (the committed snapshots the
 Cloudflare build uses), and rewrites the oryxflow pin in docs/requirements-cloudflare.txt
@@ -108,7 +108,7 @@ def main():
     args = ap.parse_args()
     src_root = args.src_root if args.src_root.is_absolute() else ROOT / args.src_root
     r = sync(src_root)
-    print(f"oryxflow {r['oryxflow']} / oryxeval {r['oryxeval']}")
+    print(f"oryxflow {r['oryxflow']} / oryxllmeval {r['oryxllmeval']}")
     print("changed: " + (", ".join(r["changed"]) or "nothing (already in sync)"))
     for w in check_siblings(src_root, r["oryxflow"]):
         print(f"WARNING: {w}")

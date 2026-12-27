@@ -236,7 +236,7 @@ directory, and then a case-generation prompt ends up shipped as application beha
 - **[LLM evals](llm-evals.md)** — the full guide: arms and baselines, what caching is keyed on,
   and reading the verdict.
 - **[Classes and functions](llm-evals-api.md)** — `PromptArm`, `git_tree`, `git_sha` and
-  everything else `oryxeval` exports.
+  everything else `oryxllmeval` exports.
 - **[What an eval plan must contain](llm-evals-checklist.md)** — the six sections a plan needs
   before anyone can run it.
 - **[Scaffold an LLM eval](claude-plugin/evals.md)** — the plugin commands that write the arms

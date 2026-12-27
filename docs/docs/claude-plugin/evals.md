@@ -1,6 +1,6 @@
 ---
 title: Scaffold an LLM eval
-description: "oryxeval Claude Code plugin: four slash commands that plan an LLM eval, scaffold it, build a real case set and run it, printing its bill before it spends."
+description: "oryxllmeval Claude Code plugin: four slash commands that plan an LLM eval, scaffold it, build a real case set and run it, printing its bill before it spends."
 ---
 
 # Scaffold an LLM eval
@@ -16,10 +16,10 @@ case file worth reviewing, a baseline that stays honest, and a guardrail nobody 
 add. Four commands build exactly that.
 
 ```text
-/oryxeval:eval-plan     # 1. decide what is measured — writes the plan, no code
-/oryxeval:eval-init     # 2. scaffold the eval from that plan, ending in a smoke run
-/oryxeval:eval-cases    # 3. grow 3 placeholder cases into a real 15-25
-/oryxeval:eval-run      # 4. run it, print the verdict, interpret the result
+/oryxllmeval:eval-plan     # 1. decide what is measured — writes the plan, no code
+/oryxllmeval:eval-init     # 2. scaffold the eval from that plan, ending in a smoke run
+/oryxllmeval:eval-cases    # 3. grow 3 placeholder cases into a real 15-25
+/oryxllmeval:eval-run      # 4. run it, print the verdict, interpret the result
 ```
 
 They are **one pipeline, in that order** — each command reads what the one before it wrote. You
@@ -27,22 +27,22 @@ can stop after any of them and pick up later. Nothing runs on its own: two of th
 and `eval-run` bills you for API calls, so you invoke each one deliberately.
 
 They work in **any Python repo** — a web app's backend is the usual home — not only in an oryxflow
-data project. The `oryxeval` plugin's skill activates on its own when an agent plans or edits
+data project. The `oryxllmeval` plugin's skill activates on its own when an agent plans or edits
 an LLM prompt, and suggests the commands; it never runs one.
 
 Install the plugin, and the library in the environment that runs your production code:
 
 ```text
 /plugin marketplace add https://github.com/oryxintel/oryxflow-claude-plugin.git
-/plugin install oryxeval@oryxintel
-pip install oryxeval
+/plugin install oryxllmeval@oryxintel
+pip install oryxllmeval
 ```
 
-When `/plugin` asks where to install, pick **Install for you (user scope)** so the plugin works in every project, not just this one. From a shell, `claude plugin install oryxeval@oryxintel` installs at user scope by default.
+When `/plugin` asks where to install, pick **Install for you (user scope)** so the plugin works in every project, not just this one. From a shell, `claude plugin install oryxllmeval@oryxintel` installs at user scope by default.
 
 Migrating an existing eval? See [the note on the guide page](../llm-evals.md).
 
-## 1. `/oryxeval:eval-plan` — decide what is measured
+## 1. `/oryxllmeval:eval-plan` — decide what is measured
 
 The command that saves you the most money is the one that spends none. It settles six questions
 before any code exists:
@@ -69,7 +69,7 @@ list before saving, recording anything it cannot answer as a known gap. That che
 hands over as something a fresh session can execute, rather than a description of an eval somebody
 still has to design.
 
-## 2. `/oryxeval:eval-init` — scaffold it
+## 2. `/oryxllmeval:eval-init` — scaffold it
 
 Copies the eval template into `evals/` and wires it to the plan. The first eval in a repo also
 gets `evals/_env.py`, which records once how this repo loads credentials and imports production
@@ -79,7 +79,7 @@ It finishes with a **three-call smoke run** — enough to prove the wiring end t
 bill. Anything still unfilled raises an error at that point, which is deliberate: a half-wired
 eval that returned an empty result would otherwise cache as a measurement.
 
-## 3. `/oryxeval:eval-cases` — grow the case set
+## 3. `/oryxllmeval:eval-cases` — grow the case set
 
 The scaffold ships three placeholder rows. This command replaces them with 15-25 cases harvested
 from real material — your tickets, transcripts, logs — rather than invented ones, and it works
@@ -89,7 +89,7 @@ list of whatever came to mind first.
 Invented cases aren't banned, they're **marked**: `synthetic=1`. The headline number is harvested
 cases only, with the invented ones reported beside it.
 
-## 4. `/oryxeval:eval-run` — run it and read the verdict
+## 4. `/oryxllmeval:eval-run` — run it and read the verdict
 
 Prints the projected bill — how many calls, how many are already cached, what it will cost — and
 waits for you before spending anything. Then it runs and interprets the result: which arm won,
@@ -245,7 +245,7 @@ judge at all, [check it against human labels](../llm-evals.md#check-the-judge-be
 ## `run_eval_<name>.py` — the command line
 
 ```python
-import oryxeval as ev
+import oryxllmeval as ev
 from my_eval.eval import MyEval
 
 if __name__ == '__main__':
@@ -312,7 +312,7 @@ right order, before the first API call.
   complete eval in one file.
 - **[LLM evals](../llm-evals.md)** — the guide: `ev.sweep`, `ev.TaskEval`, metrics, guardrails,
   intervals, and the verdict.
-- **[Classes and functions](../llm-evals-api.md)** — everything `oryxeval` exports.
+- **[Classes and functions](../llm-evals-api.md)** — everything `oryxllmeval` exports.
 - **[Prompts as files](../llm-evals-prompts.md)** — getting a prompt out of a Python string, and
   why versions are commits rather than filenames.
 - **[What an eval plan must contain](../llm-evals-checklist.md)** — the six sections behind the

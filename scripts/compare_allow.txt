@@ -13,7 +13,7 @@ assets/_mkdocstrings.css
 # escapes it (&quot;) and the full description now reaches crawlers: a fix, not a loss.
 description:docs/claude-plugin/evals/index.html
 
-# New page: the oryxeval changelog (the oryxeval tab), from the committed _external snapshot.
+# New page: the oryxllmeval changelog (the oryxllmeval tab), from the committed _external snapshot.
 docs/llm-evals-changelog/index.html
 sitemap-loc:https://docs.oryxflow.dev/docs/llm-evals-changelog/
 llms-url:https://docs.oryxflow.dev/docs/llm-evals-changelog/index.md
@@ -22,7 +22,7 @@ llms-url:https://docs.oryxflow.dev/docs/llm-evals-changelog/index.md
 # llms.txt; the per-tab sections now include it (a fix).
 llms-url:https://docs.oryxflow.dev/docs/example-ml/index.md
 
-# llms.txt sections now mirror the product tabs (oryxflow, oryxflow Claude Code plugin, oryxeval, Blog)
+# llms.txt sections now mirror the product tabs (oryxflow, oryxflow Claude Code plugin, oryxllmeval, Blog)
 # instead of the old Getting started / Guide / Advanced / ... headings. Intended restructure.
 llms-sections
 
@@ -116,10 +116,10 @@ title:blog/archive/2026/page/3/index.html
 title:blog/page/2/index.html
 title:blog/page/3/index.html
 
-# New page: the oryxeval landing (/docs/oryxeval/), the first page of the oryxeval tab.
-docs/oryxeval/index.html
-sitemap-loc:https://docs.oryxflow.dev/docs/oryxeval/
-llms-url:https://docs.oryxflow.dev/docs/oryxeval/index.md
+# New page: the oryxllmeval landing (/docs/oryxllmeval/), the first page of the oryxllmeval tab.
+docs/oryxllmeval/index.html
+sitemap-loc:https://docs.oryxflow.dev/docs/oryxllmeval/
+llms-url:https://docs.oryxflow.dev/docs/oryxllmeval/index.md
 
 # New page: /docs/oryxflow/ is a meta-refresh stub (noindex, canonical to /) so the alias also
 # works under `zensical serve`; it is kept out of the sitemap, llms.txt and the SEO checks.
@@ -129,6 +129,10 @@ docs/oryxflow/index.html
 # rule is unchanged (checked: only added lines are accepted, nothing may be removed or edited).
 redirects-added:/docs/oryxflow/ / 301
 redirects-added:/docs/oryxflow / 301
+
+# The oryxeval library and plugin were renamed oryxllmeval; the old landing URL redirects.
+redirects-added:/docs/oryxeval/ /docs/oryxllmeval/ 301
+redirects-added:/docs/oryxeval /docs/oryxllmeval/ 301
 
 # The page's nav label is now "Share between projects (export/import)" (it moved from the
 # Knowledge tab into the oryxflow Guide); the page title follows the nav label. URL and headings unchanged.

@@ -5,7 +5,7 @@ One portable entry point used by both the local deploy scripts and CI, so "it bu
 on my machine" and "it built in the Action" run the exact same steps.
 
 Steps:
-  0. Copy the oryxflow and oryxeval changelogs from the sibling checkouts into
+  0. Copy the oryxflow and oryxllmeval changelogs from the sibling checkouts into
      _external/ (the changelog pages include them by snippet). With --offline the
      committed _external/ snapshots are used instead and no sibling is read.
   1. Validate every page's YAML front matter — invalid front matter is not an error in
@@ -23,11 +23,11 @@ Usage:
                                                 #   files are stale (use in CI)
     python scripts/build_docs.py --skip-tests   # just build (fast local preview)
     python scripts/build_docs.py --strict       # zensical build --strict
-    python scripts/build_docs.py --src-root DIR # where oryxflow/ and oryxeval/ live
+    python scripts/build_docs.py --src-root DIR # where oryxflow/ and oryxllmeval/ live
                                                 #   (default: $ORYX_SRC_ROOT, else ..)
     python scripts/build_docs.py --offline      # no siblings: committed _external/ snapshots
                                                 #   (what Cloudflare runs)
-    python scripts/build_docs.py --use-snapshot oryxeval   # snapshot for that repo only (CI)
+    python scripts/build_docs.py --use-snapshot oryxllmeval   # snapshot for that repo only (CI)
     python scripts/build_docs.py --regen        # front matter + regenerate tests only,
                                                 #   no pytest, no build (pre-commit hook)
 
@@ -51,7 +51,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # Sibling repos whose CHANGELOG.md the site includes; copied into _external/<repo>/.
-EXTERNAL_REPOS = ("oryxflow", "oryxeval")
+EXTERNAL_REPOS = ("oryxflow", "oryxllmeval")
 
 # Markdown pages that run top-to-bottom and are compiled into pytest files by phmdoctest.
 # Add a page here (and mark its runnable code blocks with <!--phmdoctest-share-names-->)
@@ -201,7 +201,7 @@ def main():
     ap.add_argument("--skip-tests", action="store_true", help="skip regenerating/running doc tests")
     ap.add_argument("--strict", action="store_true", help="pass --strict to zensical build")
     ap.add_argument("--src-root", type=Path, default=Path(os.environ.get("ORYX_SRC_ROOT", "..")),
-                    help="folder holding the oryxflow/ and oryxeval/ checkouts "
+                    help="folder holding the oryxflow/ and oryxllmeval/ checkouts "
                          "(default: $ORYX_SRC_ROOT, else ..)")
     ap.add_argument("--offline", action="store_true",
                     help="do not read sibling checkouts: use the committed _external/ snapshots "
@@ -209,7 +209,7 @@ def main():
     ap.add_argument("--use-snapshot", action="append", default=[], metavar="REPO",
                     choices=EXTERNAL_REPOS,
                     help="use the committed snapshot for this repo only (repeatable); "
-                         "CI uses it for oryxeval, which has no GitHub remote yet")
+                         "CI uses it for oryxllmeval, which has no GitHub remote yet")
     ap.add_argument("--regen", action="store_true",
                     help="only validate front matter and regenerate doc tests (pre-commit hook)")
     args = ap.parse_args()

@@ -1,16 +1,26 @@
 # Changelog
 
-All notable changes to **oryxeval** are recorded here. This file is read by humans *and* by AI
+All notable changes to **oryxllmeval** (named `oryxeval` up to 26.11.6) are recorded here. This file is read by humans *and* by AI
 coding agents diagnosing regressions after an upgrade, so the format is load-bearing:
 
 - Newest first. One `## [version] - YYYY-MM-DD` heading per release; version is calver `YY.M.D`
-  matching `pyproject.toml` / `oryxeval.__version__`. Unreleased work goes under `## [Unreleased]`.
+  matching `pyproject.toml` / `oryxllmeval.__version__`. Unreleased work goes under `## [Unreleased]`.
 - Group bullets under `### Added` / `### Changed` / `### Deprecated` / `### Removed` /
   `### Fixed` / `### Security` (Keep a Changelog: https://keepachangelog.com/).
 - **Every breaking change is a bullet that STARTS with the literal token `BREAKING:`** and carries
   a same-bullet `Migration:` clause with the old->new fix.
 - **Name the actual symbol in backticks** (`` `sweep` ``, `` `EvalResult.verdict()` ``), never
   prose. Agents grep this file for the symbol in their traceback.
+
+## [Unreleased]
+
+## [26.12.27] - 2026-12-27
+### Changed
+- BREAKING: the package is renamed from `oryxeval` to `oryxllmeval`, on PyPI and as the import
+  name; the API is unchanged. Migration: `pip uninstall oryxeval`, `pip install oryxllmeval`, then
+  change only the import lines, `import oryxeval as ev` -> `import oryxllmeval as ev` and `from
+  oryxeval.<module> import X` -> `from oryxllmeval.<module> import X`. Existing eval caches stay
+  valid (no cache key contains the module path); leave every function body as it is.
 
 ## [26.11.6] - 2026-11-06
 ### Added
